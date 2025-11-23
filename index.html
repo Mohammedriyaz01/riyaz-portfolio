@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mohammed Riyaz – Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #050012;
+      --bg-alt: #0b021f;
+      --accent: #a855ff;
+      --accent-soft: rgba(168, 85, 255, 0.35);
+      --text-main: #f9f5ff;
+      --text-muted: #b3a4d9;
+      --card-bg: rgba(21, 6, 45, 0.95);
+      --border-soft: rgba(255, 255, 255, 0.06);
+      --shadow-glow: 0 0 40px rgba(168, 85, 255, 0.55);
+      --radius-xl: 24px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #1b0640 0, #050012 45%, #000 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
+
+    /* NAVBAR */
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: linear-gradient(135deg, #0f031f, #1c0635);
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.7);
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .nav-logo-mark {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      font-size: 13px;
+    }
+
+    .nav-links a {
+      position: relative;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 11px;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -6px;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #f97316, #a855ff);
+      border-radius: 999px;
+      transform: translateX(-50%);
+      transition: width 0.2s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 70%;
+    }
+
+    /* HERO */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.5fr);
+      gap: 32px;
+      margin-top: 72px;
+      align-items: center;
+    }
+
+    @media (max-width: 780px) {
+      .hero {
+        grid-template-columns: 1fr;
+        margin-top: 40px;
+      }
+      .nav {
+        position: static;
+      }
+    }
+
+    .hero-avatar-wrap {
+      position: relative;
+      width: 220px;
+      height: 220px;
+      justify-self: center;
+    }
+
+    .hero-avatar-glow {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 20%, #f97316 0, transparent 40%),
+        radial-gradient(circle at 70% 80%, #a855ff 0, transparent 45%);
+      filter: blur(18px);
+      opacity: 0.9;
+    }
+
+    .hero-avatar-border {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle at top, #fff 0, #a855ff 40%, #0b0017 80%);
+      padding: 6px;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .hero-avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #050012;
+    }
+
+    .hero-avatar-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: translateY(6px) scale(1.02);
+    }
+
+    .hero-content small {
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .hero-name {
+      font-size: 34px;
+      margin-top: 14px;
+      font-weight: 600;
+    }
+
+    .hero-quote {
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .hero-role {
+      margin-top: 18px;
+      font-size: 20px;
+    }
+
+    .hero-role span {
+      border-bottom: 1px solid rgba(249, 115, 22, 0.7);
+      padding-bottom: 2px;
+    }
+
+    .hero-bio {
+      margin-top: 14px;
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--text-muted);
+      max-width: 480px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .tag-pill {
+      font-size: 11px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: radial-gradient(circle at top left, #1e053b, #050012);
+      color: #e9ddff;
+    }
+
+    /* SECTIONS */
+    section {
+      margin-top: 72px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    /* WORK EXPERIENCE */
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 720px) {
+      .work-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .work-card {
+      border-radius: var(--radius-xl);
+      background: radial-gradient(circle at top left, #291159, #090016);
+      border: 1px solid var(--border-soft);
+      padding: 16px 18px 18px;
+      box-shadow: 0 18px 60px rgba(0, 0, 0, 0.8);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .work-card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      opacity: 0.12;
+      background:
+        radial-gradient(circle at 0% 0%, #f97316 0, transparent 55%),
+        radial-gradient(circle at 100% 100%, #a855ff 0, transparent 45%);
+      mix-blend-mode: screen;
+    }
+
+    .work-card h3 {
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+
+    .work-card h4 {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .work-card p {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .work-tagline {
+      margin-top: 4px;
+      font-size: 11px;
+      color: #e9ddff;
+    }
+
+    /* CURRENT STATUS + SOCIALS */
+    .status {
+      margin-top: 36px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .status span {
+      color: #f97316;
+    }
+
+    .socials {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .socials a {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      background: radial-gradient(circle at top, #1e0642, #050012);
+    }
+
+    /* CENTER ORBIT / ICON AREA */
+    .orbital {
+      margin-top: 40px;
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .orbital-circle {
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--accent-soft) 0, transparent 60%);
+      filter: blur(12px);
+      position: absolute;
+    }
+
+    .orbital-inner {
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(10px);
+      background: radial-gradient(circle at top, #2b0f57, #050012);
+      box-shadow: var(--shadow-glow);
+      font-size: 32px;
+    }
+
+    /* PROJECTS */
+    .projects {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    .project-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.2fr);
+      gap: 28px;
+      align-items: center;
+    }
+
+    .project-row.reverse {
+      direction: rtl;
+    }
+
+    .project-row.reverse > * {
+      direction: ltr;
+    }
+
+    @media (max-width: 860px) {
+      .project-row,
+      .project-row.reverse {
+        grid-template-columns: 1fr;
+        direction: ltr;
+      }
+    }
+
+    .project-mock {
+      border-radius: var(--radius-xl);
+      background: radial-gradient(circle at top left, #f97316, #3c0d75);
+      padding: 3px;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .project-mock-inner {
+      border-radius: calc(var(--radius-xl) - 3px);
+      background: #050012;
+      border: 1px solid var(--border-soft);
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .project-content h3 {
+      font-size: 17px;
+      margin-bottom: 6px;
+    }
+
+    .project-content span {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+    }
+
+    .project-content p {
+      margin-top: 10px;
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--text-muted);
+    }
+
+    .project-links {
+      display: flex;
+      gap: 16px;
+      margin-top: 12px;
+      font-size: 12px;
+    }
+
+    .project-links a {
+      border-bottom: 1px dashed rgba(249, 115, 22, 0.75);
+    }
+
+    /* CONTACT / FOOTER */
+    .contact {
+      margin-top: 72px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .contact-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .contact-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-ghost,
+    .btn-solid {
+      font-size: 12px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-soft);
+      background: transparent;
+    }
+
+    .btn-solid {
+      background: linear-gradient(135deg, #f97316, #a855ff);
+      color: #050012;
+      border: none;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.8);
+    }
+
+    .contact-bottom {
+      margin-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 11px;
+    }
+
+    .contact-bottom a {
+      color: var(--text-muted);
+      text-decoration: underline;
+      text-decoration-style: dotted;
+    }
+
+    /* SKILLS SECTION */
+
+    .skills-section {
+      margin-top: 72px;
+      text-align: center;
+      position: relative;
+    }
+
+    .skills-section .section-title {
+      margin-bottom: 10px;
+    }
+
+    .skills-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      max-width: 520px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    .skills-glow {
+      position: absolute;
+      width: 520px;
+      height: 260px;
+      left: 50%;
+      transform: translateX(-50%);
+      top: 80px;
+      background: radial-gradient(50% 50% at 50% 50%, #763cac 0%, rgba(50, 15, 133, 0) 100%);
+      opacity: 0.7;
+      filter: blur(4px);
+      pointer-events: none;
+    }
+
+    .skills-grid {
+      position: relative;
+      margin-top: 40px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 22px;
+      z-index: 1;
+    }
+
+    .skill-item {
+      width: 110px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .skill-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #251c31;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: 0 0 22px rgba(168, 85, 255, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .skill-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .skill-center-icon-wrap {
+      position: relative;
+      margin: 44px auto 0;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, rgba(48, 16, 128, 0.6) 0%, rgba(120, 64, 173, 0.36) 100%);
+      box-shadow: 0 0 26px rgba(168, 85, 255, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .skill-center-bars {
+      width: 60px;
+      height: 60px;
+      border-radius: 12px;
+      border: 2px solid white;
+      position: relative;
+      padding: 6px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+
+    .skill-center-bars span {
+      display: block;
+      width: 8px;
+      border-radius: 999px;
+      background: #ffffff;
+    }
+
+    .skill-center-bars span:nth-child(1) { height: 40%; }
+    .skill-center-bars span:nth-child(2) { height: 80%; }
+    .skill-center-bars span:nth-child(3) { height: 60%; }
+
+    .skill-center-caption {
+      margin-top: 10px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- NAVBAR -->
+    <header class="nav">
+      <div class="nav-logo">
+        <div class="nav-logo-mark">MR</div>
+        <span>Riyaz</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#work">Work</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <main id="about" class="hero">
+      <div class="hero-content">
+        <small>Growing one step at a time — learning, experimenting, and improving every day.
+        </small>
+        <h1 class="hero-name">Mohammed Riyaz J</h1>
+        <p class="hero-quote">
+          Exploring AI with creativity through cinema & music, aiming to build solutions that truly help people.
+        </p>
+
+        <p class="hero-role">
+          I'm an <span>AI &amp; Data Science Student | Beginner in Data Analytics, DevOps &amp; AWS Cloud</span>.
+        </p>
+
+        <p class="hero-bio">
+          I am currently pursuing B.Tech in AI &amp; DS and developing strong foundations in Python, Data Analytics, and beginner Machine Learning. I have recently completed courses in DevOps and AWS Cloud to understand modern deployment and automation practices.
+          I also create short films, experiment with cinematography, and compose music — combining technology and creativity to explore new ideas and express myself.
+        </p>
+
+        <div class="hero-tags">
+          <div class="tag-pill">Python &amp; Machine Learning (Beginner)</div>
+          <div class="tag-pill">DevOps &amp; AWS Cloud (Basics)</div>
+          <div class="tag-pill">Data Analytics (Learning)</div>
+          <div class="tag-pill">Cinematography &amp; Editing</div>
+          <div class="tag-pill">Music Direction &amp; BGM</div>
+        </div>
+      </div>
+
+      <div class="hero-avatar-wrap">
+        <div class="hero-avatar-glow"></div>
+        <div class="hero-avatar-border">
+          <div class="hero-avatar-inner">
+            <!-- Replace avatar.jpg.jpg with your own image filename if needed -->
+            <img src="avatar.jpg.jpg" alt="Mohammed Riyaz avatar" />
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- WORK EXPERIENCE -->
+    <section id="work">
+      <h2 class="section-title">Work Experience &amp; Roles</h2>
+      <div class="work-grid">
+
+        <!-- Role 1 -->
+        <article class="work-card">
+          <h3>AI &amp; Data Science Student</h3>
+          <h4>Undergraduate – B.Tech AI &amp; DS</h4>
+          <p>
+            Building strong foundations in Python, Data Analytics, and beginner Machine Learning
+            while working on small real-world projects to improve practical skills.
+            Also learning DevOps basics and AWS Cloud deployment concepts.
+          </p>
+          <p class="work-tagline">Learning by doing — motivated to grow.</p>
+        </article>
+
+        <!-- Role 2 -->
+        <article class="work-card">
+          <h3>Machine Learning Intern</h3>
+          <h4>CodeAlpha</h4>
+          <p>
+            Implemented a Credit Scoring Model and a Handwritten Digit Recognition System.
+            Focused on data preprocessing, model building, evaluation, and result visualization.
+          </p>
+          <p class="work-tagline">Hands-on ML experience with real datasets.</p>
+        </article>
+
+        <!-- Role 3 -->
+        <article class="work-card">
+          <h3>Assembly Engineer Intern</h3>
+          <h4>Lenovo – On-site Internship</h4>
+          <p>
+            Worked in the production and hardware assembly environment ensuring accurate
+            installation, component handling, and quality checks during product build stages.
+            Improved understanding of engineering workflows and industrial assembly processes.
+          </p>
+          <p class="work-tagline">Hands-on hardware exposure in a real engineering workspace.</p>
+        </article>
+
+      </div>
+
+      <div class="status">
+        I’m currently open to <span>internships, ML projects,</span> and
+        <span>creative collaborations</span>.
+        <div class="socials">
+          <!-- Put your real links here -->
+          <a href="mailto:Mohammedriyaz0104@gmail.com" title="Email">✉</a>
+          <a href="https://github.com/Mohammedriyaz01" target="_blank" title="GitHub">🐙</a>
+          <a href="https://www.linkedin.com/in/mohammedriyaz01" target="_blank" title="LinkedIn">in</a>
+          <a href="https://www.instagram.com/____riyaz1?igsh=dXJkNjVsODZveXNq" target="_blank" title="Instagram">IG</a>
+        </div>
+      </div>
+
+    <!-- SKILLS -->
+    <section id="skills" class="skills-section">
+      <h2 class="section-title">Skills</h2>
+      <p class="skills-subtitle">
+        Building a strong foundation in <b>AI, Data Analytics, DevOps &amp; AWS Cloud</b>,
+        while growing my creative skills in <b>cinema and music</b>.
+      </p>
+
+      <div class="skills-glow"></div>
+
+      <div class="skills-grid">
+        <div class="skill-item">
+          <div class="skill-icon">🐍</div>
+          <div class="skill-label">
+            Python<br />(Foundation)
+          </div>
+        </div>
+
+        <div class="skill-item">
+          <div class="skill-icon">🤖</div>
+          <div class="skill-label">
+            Machine Learning<br />(Beginner)
+          </div>
+        </div>
+
+        <div class="skill-item">
+          <div class="skill-icon">📊</div>
+          <div class="skill-label">
+            Data Analytics<br />(Learning)
+          </div>
+        </div>
+
+        <div class="skill-item">
+          <div class="skill-icon">☁️</div>
+          <div class="skill-label">
+            AWS Cloud<br />(Beginner)
+          </div>
+        </div>
+
+        <div class="skill-item">
+          <div class="skill-icon">⚙️</div>
+          <div class="skill-label">
+            DevOps Basics<br />CI/CD, Pipelines
+          </div>
+        </div>
+
+        <div class="skill-item">
+          <div class="skill-icon">🎥</div>
+          <div class="skill-label">
+            Cinematography<br />(Learning)
+          </div>
+        </div>
+
+        <div class="skill-item">
+          <div class="skill-icon">🎵</div>
+          <div class="skill-label">
+            Music Composition<br />BGM &amp; Themes
+          </div>
+        </div>
+      </div>
+
+      <div class="skill-center-icon-wrap">
+        <div class="skill-center-bars">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+      <div class="skill-center-caption">
+        Beginner today, improving a little every day.
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <h2 class="section-title">Selected Projects</h2>
+      <div class="projects">
+        <!-- Project 1: Handwritten Recognition --> 
+        <div class="project-row">
+          <div class="project-content">
+            <span>Computer Vision • Deep Learning</span>
+            <h3>Handwritten Digit / Character Recognition System</h3>
+            <p>
+              Built a handwritten recognition model that can read and classify handwritten
+              digits/characters using <b>Convolutional Neural Networks (CNN)</b>.  
+              Collected and preprocessed image data, applied normalization and augmentation,
+              and trained the model to achieve high accuracy on unseen samples.
+            </p>
+            <p>
+              Designed the end-to-end pipeline: loading data, training, evaluation, and
+              prediction. Explored different architectures, tuned hyperparameters, and
+              visualized misclassified samples to understand model behavior.
+            </p>
+            <div class="project-links">
+              <a href="#" target="_blank">View Project Notebook (soon)</a>
+              <a href="#" target="_blank">Model Architecture &amp; Results</a>
+            </div>
+          </div>
+          <div class="project-mock">
+            <div class="project-mock-inner">
+              Handwritten samples, CNN training curves, confusion matrix, and
+              prediction visualizations for each digit/character.
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2: Credit Scoring -->
+        <div class="project-row reverse">
+          <div class="project-content">
+            <span>Machine Learning • Classification</span>
+            <h3>Credit Scoring Model for Loan Default Prediction</h3>
+            <p>
+              Developed a credit scoring system that predicts whether a customer is
+              likely to default on a loan using <b>supervised learning algorithms</b>
+              such as Logistic Regression, Random Forest, and Gradient Boosting.
+            </p>
+            <p>
+              Performed data cleaning, feature engineering (income ratios, credit history
+              patterns, risk flags), and handled class imbalance using techniques like
+              weighting or resampling. Compared multiple models based on accuracy,
+              precision–recall, and ROC–AUC to choose the best-performing solution.
+            </p>
+            <div class="project-links">
+              <a href="#" target="_blank">Exploratory Data Analysis (soon)</a>
+              <a href="#" target="_blank">Model Comparison Report</a>
+            </div>
+          </div>
+          <div class="project-mock">
+            <div class="project-mock-inner">
+              Feature importance plots, ROC curves, and dashboards showing
+              low/medium/high credit risk segments.
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="project-row">
+          <div class="project-content">
+            <span>Film • Music • Unreal Engine</span>
+            <h3>Cinematic Short Film – iPhone to Unreal</h3>
+            <p>
+              A short film where I handle everything alone:
+              acting, direction, cinematography, and background score.  
+              Next step is recreating key scenes in <b>Unreal Engine</b> with Python-driven
+              cinematic animation, facial motion, and precise lip-sync.
+            </p>
+            <div class="project-links">
+              <a href="#" target="_blank">Watch Rough Cut (soon)</a>
+              <a href="#" target="_blank">Shotlist &amp; Breakdown</a>
+            </div>
+          </div>
+          <div class="project-mock">
+            <div class="project-mock-inner">
+              Frames, color-grading tests, and storyboard panels for the short film.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact">
+      <div class="contact-top">
+        <div>
+          <h2 class="section-title">Contact</h2>
+          <p>
+            If you believe ideas deserve life — through code, cinema, or music — let’s create something remarkable.
+          </p>
+        </div>
+        <div class="contact-actions">
+          <a class="btn-solid" href="mailto:Mohammedriyaz0104@gmail.com">Email Me</a>
+          <a class="btn-ghost" href="https://www.linkedin.com/in/mohammedriyaz01" target="_blank">
+            Connect on LinkedIn
+          </a>
+        </div>
+      </div>
+
+      <div class="contact-bottom">
+        <span>© <span id="year"></span> Mohammed Riyaz. All experiments in progress.</span>
+        <span>
+          Currently based in India • Open to Work roles in AI, Data Analytics, DevOps and AWS.
+        </span>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Set current year automatically
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
